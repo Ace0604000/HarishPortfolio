@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harish R | Senior Software Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #131c2e;
+            --card-border: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem 2rem;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .badge {
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+
+        h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-links a:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 4rem 0 2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--card-border);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .card p, .card li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .skills-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-category h4 {
+            font-size: 0.95rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--card-border);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            color: var(--text-main);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--card-border);
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-company {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            list-style-type: disc;
+            padding-left: 1.2rem;
+        }
+
+        .timeline-item li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="about">
+            <div class="badge">📍 Available for UAE / Dubai Relocation</div>
+            <h1>Hi, I'm <span>Harish R</span></h1>
+            <p class="subtitle">Senior Software Engineer specializing in resilient enterprise backend architectures, high-performance distributed RESTful APIs, and observable distributed microservices ecosystems.</p>
+            
+            <div class="contact-links">
+                <a href="mailto:harishrethinam2246@gmail.com"><i class="fas fa-envelope"></i> harishrethinam2246@gmail.com</a>
+                <a href="tel:+919087911052"><i class="fas fa-phone"></i> +91-9087911052</a>
+                <a href="https://linkedin.com/in/harishrethinam" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2 class="section-title"><i class="fas fa-briefcase" style="color: var(--accent);"></i> Professional Experience</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-date">May 2024 – Present</div>
+                <div class="timeline-title">Senior Software Engineer (.NET Developer)</div>
+                <div class="timeline-company">Novac Technology Solutions | Chennai, India</div>
+                <ul>
+                    <li>Architected and scaled enterprise loan-processing applications using C#, .NET Framework, and ASP.NET Core Web API.</li>
+                    <li>Designed, built, and documented 40+ RESTful APIs managing critical loan lifecycles—including origination, disbursement, repayment, and onboarding.</li>
+                    <li>Integrated 6+ third-party financial ecosystems securely via REST APIs (Paytm, PhonePe, Airtel Payments Bank, Wonderlend, Hero Motocorp, TrucksUp).</li>
+                    <li>Implemented strict security standards using JWT Authentication, Role-Based Access Control (RBAC), and custom middleware for exception management, validation, and encryption.</li>
+                    <li>Constructed microservices-based communication layers backed by API Gateway architecture for reliable service routing and load balancing.</li>
+                    <li>Integrated OpenTelemetry with Grafana to establish end-to-end distributed tracing, real-time performance monitoring, and proactive telemetry analytics across microservices.</li>
+                    <li>Optimized 30+ mission-critical SQL Server stored procedures via execution plan analysis, advanced indexing, and deep query tuning, enhancing API speeds by up to 30%.</li>
+                    <li>Containerized services using Docker, enforced structured logging via Serilog, and coordinated deployments across IIS and Jenkins CI/CD pipelines.</li>
+                    <li>Resolved 150+ complex production incidents to ensure absolute high availability within fast-paced Agile/Scrum delivery sprints.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills">
+            <h2 class="section-title"><i class="fas fa-code" style="color: var(--accent);"></i> Technical Arsenal</h2>
+            
+            <div class="card">
+                <div class="skills-category">
+                    <h4>Languages & Frameworks</h4>
+                    <div class="tags">
+                        <span class="tag">C#</span>
+                        <span class="tag">.NET Framework</span>
+                        <span class="tag">ASP.NET Core</span>
+                        <span class="tag">ASP.NET Core Web API</span>
+                        <span class="tag">ASP.NET MVC</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h4>Architecture & Backend</h4>
+                    <div class="tags">
+                        <span class="tag">RESTful APIs</span>
+                        <span class="tag">Microservices</span>
+                        <span class="tag">Clean Architecture</span>
+                        <span class="tag">Repository Pattern</span>
+                        <span class="tag">SOLID Principles</span>
+                        <span class="tag">API Gateway</span>
+                        <span class="tag">Dependency Injection</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h4>Database & Performance</h4>
+                    <div class="tags">
+                        <span class="tag">SQL Server</span>
+                        <span class="tag">Entity Framework Core</span>
+                        <span class="tag">LINQ</span>
+                        <span class="tag">Stored Procedures</span>
+                        <span class="tag">Query Optimization</span>
+                        <span class="tag">Execution Plan Analysis</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h4>Security, Observability, DevOps & Tools</h4>
+                    <div class="tags">
+                        <span class="tag">JWT Authentication</span>
+                        <span class="tag">RBAC</span>
+                        <span class="tag">OpenTelemetry</span>
+                        <span class="tag">Grafana</span>
+                        <span class="tag">Serilog</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Jenkins</span>
+                        <span class="tag">Git (Bitbucket)</span>
+                        <span class="tag">IIS</span>
+                        <span class="tag">Swagger / Postman</span>
+                        <span class="tag">Jira</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Certifications -->
+        <section id="education">
+            <h2 class="section-title"><i class="fas fa-graduation-cap" style="color: var(--accent);"></i> Education & Certifications</h2>
+            
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Bachelor of Engineering (B.E.)</h3>
+                    <p style="color: var(--accent); font-family: 'Fira Code', monospace; margin-bottom: 0.5rem;">Computer Science & Engineering (2023)</p>
+                    <p>Jeppiaar Engineering College, Chennai, India</p>
+                    <p style="margin-top: 1rem; font-weight: 600;">CGPA: 8.35 / 10</p>
+                </div>
+
+                <div class="card">
+                    <h3>Professional Certifications</h3>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="margin-bottom: 1rem;">
+                            <strong>.NET Developer Trainee</strong><br>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">Besant Technologies</span>
+                        </li>
+                        <li>
+                            <strong>Introduction to API & RESTful API</strong><br>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">Great Learning Academy</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Harish R. Built for Senior Software Engineering Roles (UAE/Global).</p>
+        </footer>
+    </div>
+
+</body>
+</html>
